@@ -263,9 +263,9 @@ namespace ZkLobbyServer
             user.Avatar = acc.Avatar;
             user.Level = acc.Level;
             user.Rank = acc.Rank;
-            user.EffectiveMmElo = (int)Math.Round(Math.Min(acc.GetRating(RatingCategory.MatchMaking).LadderElo, acc.GetRating(RatingCategory.MatchMaking).RealElo));
-            user.EffectiveElo = (int)Math.Round(acc.GetRating(RatingCategory.Casual).LadderElo);
             user.RawMmElo = (int)Math.Round(acc.GetRating(RatingCategory.MatchMaking).RealElo);
+            user.EffectiveMmElo = user.RawMmElo; // Ladder decay should not change matchmaking skill.
+            user.EffectiveElo = (int)Math.Round(acc.GetRating(RatingCategory.Casual).LadderElo);
             user.SteamID = acc.SteamID?.ToString();
             user.IsAdmin = acc.AdminLevel >= AdminLevel.Moderator;
             user.IsBot = acc.IsBot;
